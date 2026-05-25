@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  api:
+    image: custom_api:latest
+    build: .
+    ports:
+      - "8040:8040"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1

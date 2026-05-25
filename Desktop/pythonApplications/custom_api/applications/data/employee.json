@@ -1,0 +1,44 @@
+[
+    {
+        "id": 1,
+        "name": "John Doe",
+        "position": "Developer",
+        "email": "john.doe@example.com"
+    },
+    {
+        "id": 2,
+        "name": "Jane Smith",
+        "position": "Designer",
+        "email": "jane.smith@example.com"
+    },
+    {
+        "id": 3,
+        "name": "Mike Johnson",
+        "position": "Manager",
+        "email": "mike.johnson@example.com"
+    },
+    {
+        "id": 4,
+        "name": "Emily Davis",
+        "position": "Analyst",
+        "email": "emily.davis@example.com"
+    },
+    {
+        "id": 5,
+        "name": "Jayden Smith",
+        "position": "Programmer",
+        "email": "jayden.smith@example.com"
+    },
+    {
+        "id": 6,
+        "name": "Caroline Wakio",
+        "position": "Supply Chain Manager",
+        "email": "carolinr.wakio@example.com"
+    },
+    {
+        "id": 7,
+        "name": "Davis Wakio",
+        "position": "Accounting",
+        "email": "davis.wakio@example.com"
+    }
+]
