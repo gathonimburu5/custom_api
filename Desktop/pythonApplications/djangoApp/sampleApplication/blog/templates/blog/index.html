@@ -1,0 +1,160 @@
+{% extends 'blog/layout.html' %}
+
+{% block content %}
+{% load custom_filters %}
+
+<div class="row d-none">
+    <ul class="navbar-nav">
+    <li class="nav-item fw-semibold d-none d-lg-block ms-0">
+        <h1 class="welcome-text">Good Morning, <span class="text-black fw-bold">John Doe</span></h1>
+        <h3 class="welcome-sub-text">Your performance summary this week </h3>
+    </li>
+    </ul>
+</div>
+
+<div class="row">
+    <div class="col-md-10">
+        <div class="card shadow-sm p-2">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold text-uppercase mb-0">Employee Records</h5>
+                <div class="d-flex gap-1">
+                    <button class="btn btn-md btn-outline-success">Export</button>
+                    <button data-bs-toggle="modal" data-bs-target="#employeeModal" class="btn btn-md btn-outline-primary"> + Employee </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <table id="employeeTable" class="table table-hover table-bordered" style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Ref</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Department</th>
+                            <th>Role</th>
+                            <th>Salary</th>
+                            <!-- <th>Created By</th> -->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for employee in employees %}
+                        <tr>
+                            <td>{{forloop.counter}}</td>
+                            <td>{{employee.employee_id}}</td>
+                            <td>{{employee.first_name}} {{employee.last_name}}</td>
+                            <td>{{employee.email_address}}</td>
+                            <td>{{employee.phone_number|maskPhone}}</td>
+                            <td>{{employee.department.name|default:'-'}}</td>
+                            <td>{{employee.role.title|default:'-'}}</td>
+                            <td>{{employee.role.base_salary|default:'0.00'}}</td>
+                            <!-- <td>{{employee.created_by.username }}</td> -->
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <h2 class="small fw-bold">Latest Posts</h2>
+        <ul>
+            <li><a href="#">Post 1</a></li>
+            <li><a href="#">Post 2</a></li>
+            <li><a href="#">Post 3</a></li>
+        </ul>
+    </div>
+</div>
+
+
+<!-- create employee modal -->
+<div class="modal fade" id="employeeModal" tabindex="-1" aria-labelledby="employeeModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header bg-success text-white"> <h5 class="modal-title" id="employeeModalLabel"> Create Employee </h5> </div>
+        <form action="post">
+            {% csrf_token %}
+            <div class="modal-body">
+                <div class="row g-2 mb-2">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="first_name" class="form-label">First Name: <span class="text-danger">*</span></label>
+                            <input type="text" id="first_name" class="form-control" placeholder="please enter employee first name" oninput="this.value = this.value.toUpperCase()" name="first_name" required>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="last_name" class="form-label">Last Name: <span class="text-danger">*</span></label>
+                            <input type="text" id="last_name" class="form-control" placeholder="please enter employee last name" oninput="this.value = this.value.toUpperCase()" name="last_name" required>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="email_address" class="form-label">Email Address: <span class="text-danger">*</span></label>
+                            <input type="email" id="email_address" class="form-control" placeholder="please enter employee email address" oninput="this.value = this.value.toLowerCase()" name="email_address" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-2 mb-2">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="phone_number" class="form-label">Phone Number: <span class="text-danger">*</span></label>
+                            <input type="text" id="phone_number" class="form-control" placeholder="please enter employee phone number" oninput="this.value = this.value.toUpperCase()" name="phone_number" required>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="physical_address" class="form-label">Physical Address: <span class="text-danger">*</span></label>
+                            <input type="text" id="physical_address" class="form-control" placeholder="please enter employee last name" oninput="this.value = this.value.toUpperCase()" name="physical_address" required>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="postal_address" class="form-label">Postal Address: <span class="text-danger">*</span></label>
+                            <input type="text" id="postal_address" class="form-control" placeholder="please enter employee postal address" oninput="this.value = this.value.toUpperCase()" name="postal_address" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-2 mb-2">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="department" class="form-label">Employee Department: <span class="text-danger">*</span></label>
+                            <select name="department" id="department" class="form-control form-select" required>
+                                <option value="">select department</option>
+                                {% for department in departments %}
+                                <option value="{{department.id}}">{{department.name}}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="role" class="form-label">Employee Role: <span class="text-danger">*</span></label>
+                            <select name="role" id="role" class="form-control form-select" required>
+                                <option value="">select role</option>
+                                {% for role in roles %}
+                                <option value="{{role.id}}">{{role.title}}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="hire_date" class="form-label">Employee Date Hired: <span class="text-danger">*</span></label>
+                            <input type="date" id="hire_date" class="form-control" name="hire_date" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-outline-danger" data-bs-dismiss="modal"> Cancel </button>
+                <button type="submit" class="btn btn-md btn-outline-success"> Save </button>
+            </div>
+        </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
